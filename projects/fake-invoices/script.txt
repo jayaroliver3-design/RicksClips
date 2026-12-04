@@ -1,0 +1,19 @@
+[storytelling] This man emailed fake bills to Google and Facebook... and they actually wired him 122 million dollars.
+
+You see, in 2013, a guy named Evaldas sits in Lithuania with zero coding skills. No virus. No firewall hack. Just a printer and a rubber stamp.
+
+[wry] His friends laugh at him. "Bro, Google builds self-driving cars. They're not paying a PDF." "You'll be in handcuffs before the ink dries."
+
+[quick] So Evaldas opens a shell company in Latvia with the exact same name as their real server supplier... Quanta Computer.
+
+[excited] Week one, he emails Google a fake invoice. Ding! 23 million dollars hits his account. Month six, he bills Facebook. Ding! Another 99 million.
+
+[whispers] Wait... how did the two smartest tech companies on Earth fall for a PDF for two whole years?
+
+[storytelling] You see, imagine a fancy restaurant where two billionaires order lobster every single night. You throw on a fake waiter's apron, drop a printed bill on their table, and walk out the back with the cash. Nobody checks the waiter when the logo matches.
+
+[building] Every time a bank asks questions, Evaldas stamps a fake contract and bounces the cash across six countries.
+
+[stunned] Until two years later, the FBI kicks down the door, flies him to New York, and hands him five years in prison.
+
+[wry] Two trillion-dollar tech giants... outsmarted by a ten-dollar rubber stamp.

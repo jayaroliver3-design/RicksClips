@@ -21,7 +21,7 @@ script, out = args[0], args[1]
 voice = sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else os.environ.get("ELEVEN_VOICE_ID")
 if not voice: sys.exit("pass --voice VOICE_ID or set ELEVEN_VOICE_ID")
 
-key = os.environ.get("ELEVEN_API_KEY")
+key = os.environ.get("ELEVEN_API_KEY") or os.environ.get("ELEVENLABS_RAW_KEY")
 if not key and os.path.exists(".env"):
     for line in open(".env"):
         if line.startswith("ELEVEN_API_KEY="): key = line.split("=", 1)[1].strip()

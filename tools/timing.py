@@ -40,9 +40,12 @@ def speech_segments(path, db=-35, mind=0.12):
 
 def whisper_words(path):
     try:
+        import io, numpy as np, soundfile as sf
         from faster_whisper import WhisperModel
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "wav", "-"], capture_output=True).stdout
+        audio, _ = sf.read(io.BytesIO(raw), dtype="float32")
         m = WhisperModel("base.en", compute_type="int8")
-        segs, _ = m.transcribe(path, word_timestamps=True)
+        segs, _ = m.transcribe(audio, word_timestamps=True)
         return [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
     except Exception:
         pass
