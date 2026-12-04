@@ -3,7 +3,9 @@ import * as T from './toon.js';
 import * as P from './paint.js';
 import { TOTAL, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, fxAt } from './story.js';
 
-const SC = Number(new URLSearchParams(location.search).get('scale')) || 1;
+const QS = new URLSearchParams(location.search);
+const SC = Number(QS.get('scale')) || 1;
+const FAST = QS.get('fast') === '1';
 const W = Math.round(1080 * SC), H = Math.round(1920 * SC);
 const canvas = document.getElementById('c');
 canvas.width = W; canvas.height = H;
@@ -414,7 +416,7 @@ class Card {
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 
 // ---------- render targets & post (ink + DOF) ----------
-const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: FAST ? 0 : 4, type: THREE.HalfFloatType });
 const rtNd = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const rtInk = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);
@@ -607,7 +609,7 @@ window.renderFrame = (f) => {
   inkU.px.value = 2.3; inkU.flash.value = C.flash || 0;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   // pass D: lens DOF
-  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
+  dofU.focus.value = D.focus; dofU.cinf.value = FAST ? 0 : D.cinf; dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
   return true;
 };
