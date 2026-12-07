@@ -1,0 +1,3 @@
+{
+  "install": "(sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true) && sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg libsndfile1 && pip install --quiet numpy soundfile pillow faster-whisper opencv-python-headless pyloudnorm scipy && npm --prefix tools install --no-save --no-package-lock playwright@1.49.1 && tools/node_modules/.bin/playwright install chromium"
+}
